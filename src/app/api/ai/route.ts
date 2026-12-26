@@ -114,7 +114,8 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: `${SYSTEM}\n\nDATASET (NASA PSI combustion investigations):\n${JSON.stringify(compact(list))}` }] },
         contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 1200 },
+        // Thinking tokens count toward this limit, so leave room for the visible answer.
+        generationConfig: { temperature: 0.4, maxOutputTokens: 8192 },
       }),
     },
   ).catch(() => null);
