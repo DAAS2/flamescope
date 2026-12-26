@@ -24,6 +24,7 @@ Rules:
 - Be concise, technical but readable for grad students and aerospace engineers. Use short markdown sections and bullet points. No more than ~220 words unless asked.
 - Organise advice by Prevention / Detection / Suppression when relevant.
 - Values marked "approximate" are envelopes; mention uncertainty where it matters.
+- Write formulas and units as plain Unicode text (O₂, CO₂, 0.166 g, 10 cm/s). Never use LaTeX or $ delimiters.
 - Never invent numeric results that are not in the dataset.`;
 
 function compact(list: Investigation[]) {

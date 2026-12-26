@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { plainMath } from "@/lib/plain-math";
 import type { Conditions } from "@/lib/scoring";
 import type { Investigation } from "@/data/investigations";
 
@@ -71,7 +72,7 @@ export function AIText({
   onCite?: (id: string) => void;
 }) {
   const map = new Map(investigations.map((i) => [i.acronym.toLowerCase(), i.id]));
-  const linked = text.replace(/\[([A-Za-z0-9\-\s]+?)\](?!\()/g, (m, acr: string) => {
+  const linked = plainMath(text, loading).replace(/\[([A-Za-z0-9\-\s]+?)\](?!\()/g, (m, acr: string) => {
     const id = map.get(acr.trim().toLowerCase());
     return id ? `[${acr.trim()}](#cite-${id})` : m;
   });
